@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Name</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/header.css">
+    
+</head>
+
+<body>
+    <div class="adminLayout">
+    <aside class="sidebar">
+        <h2>Website name</h2>
+        <a class="active" href="dashboard.html">▣ Dashboard</a>
+        <a href="sales.html">▤ Sales History</a>
+        <a href="inventory.html">▣ Inventory</a>
+        <!-- <a href="add-product.html">▧ Product Management</a> -->
+        <a href="users.html">♙ Customer Accounts</a>
+        <a class="logout" href="../registration.html">Logout</a>
+    </aside>
+
+    <main class="adminMain">
+        <h1 class="page-heading">Dashboard</h1>
+
+        <section class="stats-grid">
+            <div class="statCard"><span class="statIcon">🛒</span><strong>$12,540</strong><span class="muted">Total Sales</span></div>
+            <div class="statCard"><span class="statIcon">▢</span><strong>842</strong><span class="muted">Total Orders</span></div>
+            <div class="statCard"><span class="statIcon">♙</span><strong>1,248</strong><span class="muted">Customers</span></div>
+            <div class="statCard"><span class="statIcon">◇</span><strong>156</strong><span class="muted">Products</span></div>
+        </section>
+
+        <section class="dashboard-grid">
+            <div class="panel">
+                <h3>Sales Overview</h3>
+                <svg class="chart" viewBox="0 0 600 220" role="img" aria-label="Sales overview line chart">
+                    <g stroke="#e8e8e8" stroke-width="1">
+                        <line x1="35" y1="25" x2="585" y2="25"></line>
+                        <line x1="35" y1="75" x2="585" y2="75"></line>
+                        <line x1="35" y1="125" x2="585" y2="125"></line>
+                        <line x1="35" y1="175" x2="585" y2="175"></line>
+                    </g>
+                    <path d="M35 150 L125 130 L215 100 L305 115 L395 75 L485 110 L585 45 L585 175 L35 175 Z" fill="#f36b32" opacity=".12"></path>
+                    <polyline points="35,150 125,130 215,100 305,115 395,75 485,110 585,45" fill="none" stroke="#f36b32" stroke-width="4"></polyline>
+                    <g fill="#777" font-size="12">
+                        <text x="30" y="205">Jan</text><text x="120" y="205">Feb</text>
+                        <text x="210" y="205">Mar</text><text x="300" y="205">Apr</text>
+                        <text x="390" y="205">May</text><text x="480" y="205">Jun</text>
+                    </g>
+                </svg>
+            </div>
+            <div class="panel">
+                <h3>Top Brands</h3>
+                <div class="product-list">
+                    <div id="brand1" class="brandItem">N/A</div>
+                    <div id="brand2" class="brandItem">N/A</div>
+                    <div id="brand3" class="brandItem">N/A</div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

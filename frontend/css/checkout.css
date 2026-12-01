@@ -1,0 +1,145 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+#mainContainer{
+    margin-left: 100px;
+    margin-right: 100px;
+}
+
+#pageHeader{
+    display: flex;
+    flex-direction: column;
+    padding-top: 40px;
+    padding-bottom:25px;
+    gap:15px;
+}
+#pageHeader p{
+    margin:0;
+}
+#pageTitle{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 55px;
+    font-weight: bold;
+}
+#pageDesc{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: larger;
+}
+
+#checkoutDisplay{
+    display: flex;
+    /* margin-left: 100px;
+    margin-right: 100px; */
+    justify-content: center;
+    gap:35px;
+
+}
+
+hr{
+    margin-top: 25px;
+    margin-bottom: -5px;
+}
+
+#userInfoSection{
+    width:40%;
+    height: 550px;
+    padding:15px;
+    background-color: ghostwhite;
+    border-style: solid;
+    border-color: lightgray;
+    border-radius: 32px;
+}
+.sectionTitle{
+    font-size: larger;
+    font-weight: bold;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+.inputSections{
+    width:100%;
+    display: flex;
+    flex-direction: column;
+    gap:20px;
+}
+.inputSectionSingle{
+    display:flex;
+    flex-direction: column;
+}
+.inputSectionSingle input{
+    width:100%;
+    height:25px;
+    box-sizing: border-box;
+}
+.inputSectionMulti{
+    display:flex;
+    flex-direction: column;
+    gap:12px;
+}
+.inputSectionDouble{
+    display:flex;
+    justify-content: space-between;
+    gap:40px;
+}
+.inputSectionDouble > *{
+    width:100%;
+    height:25px;
+}
+
+#orderSummary{
+    width:25%;
+    height: 550px;
+    padding:15px;
+    background-color: ghostwhite;
+    border-style: solid;
+    border-color: lightgray;
+    border-radius: 32px;
+}
+#orderSummaryTitle{
+    text-align: center;
+    font-size: xx-large;
+    font-weight: bold;
+    margin:0;
+}
+
+#orderInfo{
+    display:flex;
+    flex-direction: column;
+}
+.summaryText{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: x-large;
+}
+.summaryValue{
+    color:orange;
+    font-weight: bold;
+}
+
+#costContainer{
+    display: flex;
+    padding-top:10px;
+}
+
+#btnContainer{
+    display:flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 30px;
+}
+#checkoutBtn{
+    background-color: orange;
+    border:none;
+    border-radius: 5px;
+    width:70%;
+    height:50px;
+    justify-self: center;
+    font-size: large;
+    font-weight: bold;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    cursor: pointer;
+}
+#checkoutBtn:hover{
+    transform: scale(1.1);
+}
+#checkoutBtn:active{
+    transform: scale(0.97);
+}

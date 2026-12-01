@@ -1,0 +1,172 @@
+body{
+    overflow: hidden;
+}
+#mainContainer{
+    display:flex;
+    gap:20px;
+    height:900px;
+}
+
+.vr{
+   border: none;
+    border-left: 2px solid #ccc;
+    margin: 0; 
+}
+
+#navSidebar{
+    display: flex;
+    flex-direction: column;
+    width:15%;
+    padding:25px;
+    gap:30px;
+}
+
+#navSidebar button{
+    width: 100%;
+    height:50px;
+    border-radius: 5px;
+    border:none;
+    background-color: lightgray;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: larger;
+    font-weight: bold;
+    cursor: pointer;
+}
+#navSidebar button:hover{
+    transform: scale(1.1);
+    color:orange;
+}
+#navSidebar button:active{
+    transform: scale(0.97);
+    color:orange;
+}
+
+#infoDisplay{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap:15px;
+}
+
+#displayHeader{
+    display: flex;
+    flex-direction: column;
+}
+.headerTitle{
+    font-size: xx-large;
+    font-weight: bold;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    margin-bottom: 0;
+}
+#greeting{
+    font-size: x-large;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+#stats{
+    display:flex;
+    gap:55px;
+}
+.statsCard{
+    display: flex;
+    width:15%;
+    height:100px;
+    flex-direction: column;
+    background-color: ghostwhite;
+    border-color: lightgray;
+    border-style: solid;
+    font-weight: bold;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    padding:10px;
+    justify-content: space-between;
+
+}
+.statsCard p{
+    margin: 0;
+}
+.statValue{
+    font-size: xx-large;
+}
+.statDescription{
+    font-size: larger;
+}
+
+#recentOrders{
+    display:flex;
+    flex-direction: column;
+    gap:20px;
+}
+#recentOrdersTable{
+    display: flex;
+    width: 70%;
+    flex-direction: column;
+    border:solid;
+    overflow-y: scroll;
+    height:300px;
+}
+
+/* Header */
+thead{
+    background-color: lightgray;
+    border:none;
+}
+tbody{
+    background-color: ghostwhite;
+}
+#headerRow th {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    
+}
+
+/* Order rows */
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e5e5e5;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: large;
+}
+
+#userInfo{
+    display: flex;
+    flex-direction: column;
+    gap:20px;
+    width:70%;
+}
+
+#personalInfoTitle{
+    font-size: 50px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-weight: bold;
+}
+
+.infoCard{
+    background-color: ghostwhite;
+    border-style: solid;
+    border-radius: 5px;
+    border-color: lightgray;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+.infoCardTitle{
+    font-size: xx-large;
+    font-weight: bold;
+}
+.infoCardValue{
+    font-size: x-large;
+}
+.infoCard p{
+    padding-left:25px;
+}
+
+#paymentInformation{
+    display: flex;
+    flex-direction: column;
+    gap:20px;
+    width:70%;
+}
+.infoCard input{
+    margin-left: 25px;
+    margin-bottom: 30px;
+    width:50%;
+    font-size: larger;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}

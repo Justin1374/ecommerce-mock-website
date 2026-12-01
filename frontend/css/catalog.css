@@ -65,11 +65,16 @@ body{
     border-top-color: lightgray;
     display: flex;
     flex-direction: column;
-    gap:10px;
+    gap:5px;
 }
 .filterSection p{
     font-weight: bold;
     font-size: large;
+}
+
+.priceSliderContainer{
+    display:flex;
+    flex-direction: column;
 }
 
 #resultView{
@@ -140,5 +145,136 @@ body{
     object-fit: cover;
 }
 
+/* Product Card */
+.closeProductCard{
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-weight: bold;
+    color:orange;
+    font-size: large;
+    border:none;
+    cursor: pointer;
+}
 
+.productViewCard{
+    display:flex;
+    width:750px;
+    height:550px;
+    position: absolute;
+    border-style: solid;
+    background-color: rgb(252, 252, 252);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+.orderInfo{
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+    gap:20px;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.productInfo{
+    display: flex;
+    flex-direction: column;
+    border-right-style: solid;
+}
+.productCardImgContainer{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height:100%;
+    width:400px;
+    background-color:floralwhite;
+}
+.productCardImgContainer img{
+    height:75%;
+    width:100%;
+}
+.productCardInfoContainer{
+    display: flex;
+    flex-direction: column;
+    margin-left:15px;
+    overflow:hidden;
+    text-overflow: ellipsis;
+}
+.productCardInfoContainer p{
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    margin:10px;
+}
+.productCardTitle{
+    font-weight: bold;
+    font-size: xx-large;
+    
+}
+.productCardBrand{
+    font-size:larger;
+}
+.productCardPrice{
+    font-size:xx-large;
+    color:orange;
+    font-weight: bold;
+}
+
+.productDescription{
+    width:90%;
+    margin-left:15px;
+    align-self: center;
+    justify-self: center;
+    text-align: left;
+    font-size: larger;
+}
+.stockInfo{
+    align-self: center;
+    justify-self: center;
+    font-size:x-large;
+    text-align: center;
+}
+.productCardStock{
+    font-weight: bold;
+    color:green;
+}
+
+.orderSelect{
+    display:flex;
+    justify-content: space-evenly;
+}
+.quantitySelectContainer{
+    display:flex;
+}
+.quantitySelect{
+   width:50px;
+   height: 50px;
+   text-align: center;
+}
+input.quantitySelect::-webkit-inner-spin-button,
+input.quantitySelect::-webkit-outer-spin-button{
+    -webkit-appearance: none;
+    margin: 0;
+}
+input.quantitySelect {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.addOrderToCart{
+    width:120px;
+    background-color: orange;
+    border-radius: 5px;
+    border-style: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+.addOrderToCart:hover{
+    transform: scale(1.1);
+}
+
+.addOrderToCart:active{
+    transform: scale(0.97);
+}
 

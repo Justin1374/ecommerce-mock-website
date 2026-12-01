@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Name</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/sales.css">
+    <link rel="stylesheet" href="../css/header.css">
+    
+</head>
+
+<body>
+    <main class="store-main">
+    <div class="toolbar">
+        <h1 class="page-heading">Sales History</h1>
+        <select aria-label="Sales date range" style="width: 180px">
+            <option>Last 6 Months</option>
+            <option>Last 30 Days</option>
+            <option>Last 12 Months</option>
+            <option>All Time</option>
+        </select>
+    </div>
+
+    <section class="stats-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+        <div class="stat-card"><strong>$0.00</strong><span class="muted">Total Revenue</span></div>
+        <div class="stat-card"><strong>842</strong><span class="muted">Total Orders</span></div>
+    </section>
+
+    <section class="table-panel customScroll">
+        <table>
+            <thead><tr><th>Order #</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody>
+                <tr><td>#1024</td><td>John Doe</td><td>Nov 20, 2026</td><td>$263.97</td><td><span class="status">Shipped</span></td></tr>
+                <tr><td>#1023</td><td>Jane Smith</td><td>Nov 15, 2026</td><td>$80.99</td><td><span class="status">Delivered</span></td></tr>
+                <tr><td>#1022</td><td>Alex Brown</td><td>Nov 08, 2026</td><td>$129.99</td><td><span class="status">Delivered</span></td></tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+</body>
+
+</html>

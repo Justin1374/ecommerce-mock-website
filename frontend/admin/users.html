@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Name</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/users.css">
+    <link rel="stylesheet" href="../css/header.css">
+    
+</head>
+
+<body>
+    <main class="store-main">
+    <div class="toolbar">
+        <h1 class="page-heading">Customer Accounts</h1>
+    </div>
+
+    <section class="stats-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+        <div class="stat-card"><strong>0</strong><span class="muted">Total Customers</span></div>
+    </section>
+
+    <section class="table-panel customScroll">
+        <table>
+            <thead><tr><th>Name</th><th>Shipping Address</th><th>Delete</th></tr></thead>
+            <tbody>
+                <tr><td>John Doe</td><td>Nov 20, 2026</td><td><button>Remove</button></td></tr>
+                <tr><td>Jane Smith</td><td>Nov 15, 2026</td><td><button>Remove</button></td></tr>
+                <tr><td>Alex Brown</td><td>Nov 08, 2026</td><td><button>Remove</button></td></tr>
+            </tbody>
+        </table>
+    </section>
+</main>
+
+</body>
+
+</html>

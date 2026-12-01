@@ -6,10 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Store Name</title>
 
-    <link rel="stylesheet" href="../css/global.css">
-    <link rel="stylesheet" href="../css/catalog.css">
-    <link rel="stylesheet" href="../css/header.css">
-    <script src="../js/header.js"></script>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/catalog.css">
+    <link rel="stylesheet" href="css/header.css">
+    <script src="js/main.js"></script>
+    
 </head>
 
 <body>
@@ -74,10 +75,22 @@
 
                     <div class="filterSection" id="priceFilters">
                         <p>Price</p>
-                        <input id="minPrice" type="range">
-                        <input id="maxPrice" type="range">
+                        <div class="priceSliderContainer">
+                            <label>Min Price: <span id="currentMinPrice" class="slider-value">0</span></label>
+                            <input class="priceSlider" id="minPrice" type="range" min="0" max="800" list="markers" value="0">
+                        </div>
 
+                        <div class="priceSliderContainer">
+                            <label>Max Price: <span id="currentMaxPrice" class="slider-value">0</span></label>
+                            <input class="priceSlider" id="maxPrice" type="range" min="0" max="800" list="markers" value="800">
+                        </div>
+
+                        <datalist id="markers" style="display: flex; justify-content: space-between; width: 200px;">
+                            <option value="0" label="0"></option>
+                            <option value="800" label="800"></option>
+                        </datalist>
                     </div>
+
                 </div>
             </div>
 
@@ -93,7 +106,7 @@
 
                     <div class="resultCard">
                         <div class="cardImgContainer">
-                            <img class="productImg" src="../resources/images/productImg/blueHoodie.png">
+                            <img class="productImg" src="resources/images/productImg/blueHoodie.png">
                         </div>
                         <div class="cardInfoContainer">
                             <p class="productTitle">Title</p>
@@ -103,7 +116,7 @@
                     </div>
                     <div class="resultCard">
                         <div class="cardImgContainer">
-                            <img class="productImg" src="../resources/images/productImg/greenSweater.png">
+                            <img class="productImg" src="resources/images/productImg/greenSweater.png">
                         </div>
                         <div class="cardInfoContainer">
                             <p class="productTitle">Title</p>
@@ -113,7 +126,7 @@
                     </div>
                     <div class="resultCard">
                         <div class="cardImgContainer">
-                            <img class="productImg" src="../resources/images/productImg/greySweater.png">
+                            <img class="productImg" src="resources/images/productImg/greySweater.png">
                         </div>
                         <div class="cardInfoContainer">
                             <p class="productTitle">Title</p>
@@ -123,7 +136,7 @@
                     </div>
                     <div class="resultCard">
                         <div class="cardImgContainer">
-                            <img class="productImg" src="../resources/images/productImg/greenSweater.png">
+                            <img class="productImg" src="resources/images/productImg/greenSweater.png">
                         </div>
                         <div class="cardInfoContainer">
                             <p class="productTitle">Title</p>
@@ -133,7 +146,7 @@
                     </div>
                     <div class="resultCard">
                         <div class="cardImgContainer">
-                            <img class="productImg" src="../resources/images/productImg/greenSweater.png">
+                            <img class="productImg" src="resources/images/productImg/greenSweater.png">
                         </div>
                         <div class="cardInfoContainer">
                             <p class="productTitle">Title</p>
@@ -143,7 +156,7 @@
                     </div>
                     <div class="resultCard">
                         <div class="cardImgContainer">
-                            <img class="productImg" src="../resources/images/productImg/greySweater.png">
+                            <img class="productImg" src="resources/images/productImg/greySweater.png">
                         </div>
                         <div class="cardInfoContainer">
                             <p class="productTitle">Title</p>
@@ -153,7 +166,7 @@
                     </div>
                     <div class="resultCard">
                         <div class="cardImgContainer">
-                            <img class="productImg" src="../resources/images/productImg/blueHoodie.png">
+                            <img class="productImg" src="resources/images/productImg/blueHoodie.png">
                         </div>
                         <div class="cardInfoContainer">
                             <p class="productTitle">Title</p>
@@ -163,7 +176,7 @@
                     </div>
                     <div class="resultCard">
                         <div class="cardImgContainer">
-                            <img class="productImg" src="../resources/images/productImg/greySweater.png">
+                            <img class="productImg" src="resources/images/productImg/greySweater.png">
                         </div>
                         <div class="cardInfoContainer">
                             <p class="productTitle">Title</p>
@@ -176,9 +189,41 @@
                 </div>
             </div>
 
+            <!-- <div class="productViewCard">
+                <button class="closeProductCard">X</button>
+                <div class="productInfo">
+                    <div class="productCardImgContainer">
+                        <img class="productCardImg" src="resources/images/productImg/greySweater.png">
+                    </div>
+                    
+                </div>
+                <div class="orderInfo">
+                    <div class="productCardInfoContainer">
+                        <p class="productCardTitle">Title</p>
+                        <p class="productCardBrand">Brand</p>
+                        <p class="productCardPrice">$0.00</p>
+                    </div>
+                    <p class="productDescription">
+                        Random description of the item, should be decently long to fill up space.
+                    </p>
+                    <p class="stockInfo"><span class="productCardStock">In Stock</span> (<span class="qty">35</span> remaining)</p>
+
+                    <div class="orderSelect">
+                        <div class="quantitySelectContainer">
+                            <button type="button" id="quantityDown">−</button>
+                                <input class="quantitySelect" type="number" min="1" max="100" value="1">
+                            <button type="button" id="quantityUp">+</button>
+                        </div>
+                        <button class="addOrderToCart">Add to Cart</button>
+                    </div>
+            
+                </div>
+            </div> -->
+
         </div>
 
     </div>
+    <script src="js/controllers/catalog.js"></script>
 </body>
 
 

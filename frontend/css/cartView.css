@@ -1,0 +1,136 @@
+#mainContainer{
+    margin-left: 45px;
+    margin-right: 45px;
+}
+
+#pageTitle{
+    font-size: 50px;
+    font-weight: bold;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+#displayContainer{
+    display: flex;
+    gap:10%;
+    overflow: hidden;
+}
+
+#cartDisplay{
+    display: flex;
+    flex-direction: column;
+    overflow: scroll;
+    width:45%;
+    height: 600px;
+    gap:20px;
+}
+.cartItem{
+    display:flex;
+    width: 740px;
+    height:150px;
+    align-items: center;
+    border: solid;
+    gap:15px;
+    justify-items: flex-start;
+    background-color:ghostwhite;
+}
+.imgContainer{
+    width:150px;
+    height:100%;
+    background-color: floralwhite;
+}
+.itemImg{
+    width:100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.itemInfo{
+    display: flex;
+    width:240px;
+    flex-direction: column;
+    align-content: space-between;
+    flex-wrap: wrap;
+    overflow: hidden;
+    text-wrap: nowrap;
+}
+.itemInfo p{
+    margin: 10px;
+    font-size: larger;
+    
+}
+
+.quantitySelectContainer{
+    display: flex;
+    height: 45px;
+    padding-left: 15px;
+    padding-right: 50px;
+}
+
+.quantitySelect{
+    text-align: center;
+}
+input.quantitySelect::-webkit-inner-spin-button,
+input.quantitySelect::-webkit-outer-spin-button{
+    -webkit-appearance: none;
+    margin: 0;
+}
+input.quantitySelect {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+#sideDisplay{
+    display: flex;
+    flex-direction: column;
+    width:550px;
+    height: 500px;
+    gap:25px;
+    background-color: ghostwhite;
+    padding:50px;
+    border-radius: 32px;
+    border-color: lightgray;
+    border-style: solid;
+}
+
+#displayContent{
+    display: flex;
+    flex-direction: column;
+    gap:200px;
+    height:100%;
+    width: 100%;
+}
+#sideDisplayTitle{
+    font-size: xx-large;
+    margin:0;
+    font-weight: bold;
+}
+
+#cartInfo{
+    display: flex;
+    flex-direction: column;
+    font-size: x-large;
+}
+
+#sideDisplayButtons{
+    display: flex;
+    justify-content: space-evenly;
+    width:100%;
+}
+#sideDisplayButtons button{
+    width:200px;
+    height: 70px;
+    border-style: solid;
+    background-color: orange;
+    font-size: large;
+    font-weight: bold;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    border-radius: 10px;
+    cursor: pointer;
+    border-width: 3px;
+}
+#sideDisplayButtons button:hover{
+    transform: scale(1.1);
+}
+#sideDisplayButtons button:active{
+    transform: scale(0.97);
+}

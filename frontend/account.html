@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store Name</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/account.css">
+    <link rel="stylesheet" href="css/header.css">
+    <script src="js/main.js"></script>
+    
+</head>
+
+<body>
+    <div id="mainContainer">
+        <div id="navSidebar">
+            <button id="overview">Overview</button>
+            <button id="personalInfo">Personal Info</button>
+            <button id="orderHistory">Order History</button>
+            <button id="paymentInfo">Payment Info</button>
+        </div>
+        <hr class="vr">
+        <div id="infoDisplay">
+            <div id="displayHeader" class="overview">
+                <p class="headerTitle">My Account</p>
+                <p id="greeting">Welcome back, <span id="username">Guest!</span></p>
+            </div>
+            <div id="stats" class="overview">
+                <div class="statsCard">
+                    <p class="statValue"><span id="orderCount">0</span></p>
+                    <p class="statDescription">Total Orders</p>
+                </div>
+                 <div class="statsCard">
+                    <p class="statValue"><span id="totalSpent">$0.00</span></p>
+                    <p class="statDescription">Total Spent</p>
+                </div>
+            </div>
+            <div id="recentOrders" class="overview orderHistory">
+                <div id="recentOrdersHeader">
+                    <p class="headerTitle">Recent Orders</p>
+                </div>
+                <div id="recentOrdersTable" class="customScroll">
+                    <table>
+                        <thead>
+                            <tr class="headerRow">
+                                <th>Order #</th>
+                                <th>Date</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                    
+                        <tbody id="ordersBody">
+                            <tr class="orderCardRow">
+                                <td>#1024</td>
+                                <td>Nov 20, 2025</td>
+                                <td>$263.97</td>
+                                <td>
+                                    <span class="orderStatus shipped">Shipped</span>
+                                </td>
+                            </tr>
+                            <tr class="orderCardRow">
+                                <td>#1024</td>
+                                <td>Nov 20, 2025</td>
+                                <td>$263.97</td>
+                                <td>
+                                    <span class="orderStatus shipped">Shipped</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="userInfo" class="personalInfo hidden">
+                <p id="personalInfoTitle">Personal Information</p>
+                <div class="infoCard">
+                    <p class="infoCardTitle">Username:</p>
+                    <p class="infoCardValue">Username</p>
+                </div>
+                <div class="infoCard">
+                    <p class="infoCardTitle">First Name:</p>
+                    <p class="infoCardValue">John</p>
+                </div><div class="infoCard">
+                    <p class="infoCardTitle">Last Name:</p>
+                    <p class="infoCardValue">Doe</p>
+                </div>
+            </div>
+
+            <div id="paymentInformation" class="paymentInfo hidden">
+                <p id="personalInfoTitle">Payment Information</p>
+                <div class="infoCard">
+                    <p class="infoCardTitle">Payment Method:</p>
+                    <input id="paymentMethod" type="text" placeholder="1234 1234 1234 1234">
+                </div>
+                <div class="infoCard">
+                    <p class="infoCardTitle">Shipping Address:</p>
+                    <input id="shippingAddress" type="text" placeholder="12 Street Drive">
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/controllers/account.js"></script>
+</body>
+
+</html>
