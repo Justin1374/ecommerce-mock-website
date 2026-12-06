@@ -1,0 +1,49 @@
+from flask import Flask, jsonify, request, make_response
+from config import Config
+from controllers.catalog_controller import catalog_bp
+from controllers.auth_controller import auth_bp
+
+
+def create_app() -> Flask:
+    app = Flask(__name__)
+    app.config.from_object(Config)
+
+    def _apply_cors_headers(response):
+        response.headers["Access-Control-Allow-Origin"] = "*"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+        response.headers["Access-Control-Allow-Headers"] = (
+            "Content-Type, Authorization, X-Guest-Session-Id"
+        )
+        return response
+
+    @app.before_request
+    def handle_preflight():
+        if request.method == "OPTIONS":
+            return _apply_cors_headers(make_response("", 204))
+
+    @app.after_request
+    def add_cors_headers(response):
+        return _apply_cors_headers(response)
+
+    app.register_blueprint(catalog_bp)
+    app.register_blueprint(auth_bp)
+
+    @app.route("/api/health", methods=["GET"])
+    def health():
+        return jsonify({"status": "ok"}), 200
+
+    @app.errorhandler(Exception)
+    def handle_unexpected_error(err):
+        import traceback
+        traceback.print_exc()
+        resp = jsonify({"error": str(err)})
+        resp.status_code = 500
+        return _apply_cors_headers(resp)
+
+    return app
+
+
+app = create_app()
+
+if __name__ == "__main__":
+    app.run(debug=True, host="0.0.0.0", port=5000)

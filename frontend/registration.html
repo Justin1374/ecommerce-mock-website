@@ -22,20 +22,44 @@
     <div id="registerSection">
         <div id=registerMenu>
             <div id="registerOptions">
-                <button>Sign In</button>
-                <button>Register</button>
+                <button id="signInMode">Sign In</button>
+                <button id="registerMode">Register</button>
             </div>
     
-            <div id="registerInfo">
-                <form>
-                    <div class="registerInput">
+            <div id="authInfo">
+                <form id="signInForm">
+                    <div class="formInput">
                         <label>Email Address</label>
-                        <input type="text" placeholder="Email">
+                        <input id="signInEmail" type="email" placeholder="Email">
                     </div>
                     
-                    <div class="registerInput">
+                    <div class="formInput">
                         <label>Password</label>
-                        <input type="password" placeholder="Password">
+                        <input id="signInPassword" type="password" placeholder="Password">
+                    </div>
+                    
+                    <button type="submit" id="signInInfoSubmit">Sign In</button>
+                </form>
+
+                <form id="registerForm" class="hidden">
+                    <div class="formInput">
+                        <label>First Name</label>
+                        <input id="registerFirstName" type="text" placeholder="First Name">
+                    </div>
+
+                    <div class="formInput">
+                        <label>Last Name</label>
+                        <input id="registerLastName" type="text" placeholder="Last Name">
+                    </div>
+
+                    <div class="formInput">
+                        <label>Email Address</label>
+                        <input id="registerEmail" type="email" placeholder="Email">
+                    </div>
+                    
+                    <div class="formInput">
+                        <label>Password</label>
+                        <input id="registerPassword" type="password" placeholder="Password">
                     </div>
                     
                     <button type="submit" id="registerInfoSubmit">Sign In</button>
@@ -51,7 +75,7 @@
 
 </div>
 
-
+<script src="js/controllers/registration.js"></script>
 </body>
 
 

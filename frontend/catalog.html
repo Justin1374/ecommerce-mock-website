@@ -18,9 +18,10 @@
 
         <div id="topSection">
             <p id="searchTitle">Browse Our Selection</p>
-            <div id="searchContainer">
+            <form id="searchContainer">
                 <input id="searchBar" type="text" placeholder="Search products">
-            </div>
+                <button id="submitSearch" type="submit"></button>
+            </form>
         </div>
 
         <div id="resultsSection">
@@ -30,27 +31,27 @@
                     <div class="filterSection" id="categoryFilters">
                         <p>Category</p>
                         <label>
-                            <input type="checkbox" value="Headwear">
+                            <input type="checkbox" value="Headwear" name="category">
                             Headwear
                         </label>
 
                         <label>
-                            <input type="checkbox" value="Sweaters">
+                            <input type="checkbox" value="Sweaters" name="category">
                             Sweaters
                         </label>
 
                         <label>
-                            <input type="checkbox" value="Tops">
+                            <input type="checkbox" value="Tops" name="category">
                             Tops
                         </label>
 
                         <label>
-                            <input type="checkbox" value="Pants">
+                            <input type="checkbox" value="Pants" name="category">
                             Pants
                         </label>
 
                         <label>
-                            <input type="checkbox" value="Accessories">
+                            <input type="checkbox" value="Accessories" name="category">
                             Accessories
                         </label>
                     </div>
@@ -58,18 +59,18 @@
                     <div class="filterSection" id="brandFilters">
                         <p>Brand</p>
                         <label>
-                            <input type="checkbox" value="Headwear">
-                            Brand1
+                            <input type="checkbox" value="Nike" name="brand">
+                            Nike
                         </label>
 
                         <label>
-                            <input type="checkbox" value="Sweaters">
-                            Brand2
+                            <input type="checkbox" value="Addidas" name="brand">
+                            Addidas
                         </label>
 
                         <label>
-                            <input type="checkbox" value="Tops">
-                            Brand3
+                            <input type="checkbox" value="Puma" name="brand">
+                            Puma
                         </label>
                     </div>
 
@@ -77,12 +78,12 @@
                         <p>Price</p>
                         <div class="priceSliderContainer">
                             <label>Min Price: <span id="currentMinPrice" class="slider-value">0</span></label>
-                            <input class="priceSlider" id="minPrice" type="range" min="0" max="800" list="markers" value="0">
+                            <input class="priceSlider" id="minPrice" type="range" min="0" max="800" list="markers" value="0" name="minPrice">
                         </div>
 
                         <div class="priceSliderContainer">
-                            <label>Max Price: <span id="currentMaxPrice" class="slider-value">0</span></label>
-                            <input class="priceSlider" id="maxPrice" type="range" min="0" max="800" list="markers" value="800">
+                            <label>Max Price: <span id="currentMaxPrice" class="slider-value">800</span></label>
+                            <input class="priceSlider" id="maxPrice" type="range" min="0" max="800" list="markers" value="800" name="maxPrice">
                         </div>
 
                         <datalist id="markers" style="display: flex; justify-content: space-between; width: 200px;">
@@ -98,13 +99,13 @@
                 <div id="resultViewHeader">
                     <p id="searchQueryDisplay">Search Results</p>
                     <select id="priceSort">
-                        <option>Price: Low to High</option>
-                        <option>Price: High to Low</option>
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="price_desc">Price: High to Low</option>
                     </select>
                 </div>
                 <div id="results" class="customScroll">
 
-                    <div class="resultCard">
+                    <!-- <div class="resultCard">
                         <div class="cardImgContainer">
                             <img class="productImg" src="resources/images/productImg/blueHoodie.png">
                         </div>
@@ -183,7 +184,7 @@
                             <p class="productPrice">$0.00</p>
                             <p class="productBrand">Brand</p>
                         </div>
-                    </div>
+                    </div> -->
                     
 
                 </div>

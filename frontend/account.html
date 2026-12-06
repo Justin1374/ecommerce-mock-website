@@ -20,12 +20,13 @@
             <button id="personalInfo">Personal Info</button>
             <button id="orderHistory">Order History</button>
             <button id="paymentInfo">Payment Info</button>
+            <button id="signOut">Sign out</button>
         </div>
         <hr class="vr">
-        <div id="infoDisplay">
+        <div id="infoDisplay" class="customScroll">
             <div id="displayHeader" class="overview">
                 <p class="headerTitle">My Account</p>
-                <p id="greeting">Welcome back, <span id="username">Guest!</span></p>
+                <p id="greeting">Welcome back, <span id="username">Guest!</span> (Sign-in or create an account to view and save your info!)</p>
             </div>
             <div id="stats" class="overview">
                 <div class="statsCard">
@@ -76,21 +77,29 @@
 
             <div id="userInfo" class="personalInfo hidden">
                 <p id="personalInfoTitle">Personal Information</p>
+                <p class="statusDisplay" id="personalStatus"></p>
+                <button class="saveBtn" id="savePersonalInfo" type="button">Save Changes</button>
                 <div class="infoCard">
                     <p class="infoCardTitle">Username:</p>
-                    <p class="infoCardValue">Username</p>
+                    <input id="editUsername" class="infoCardValue" type="text" placeholder="Username">
                 </div>
                 <div class="infoCard">
                     <p class="infoCardTitle">First Name:</p>
-                    <p class="infoCardValue">John</p>
+                    <input id="editFirstName" class="infoCardValue" type="text" placeholder="First Name">
                 </div><div class="infoCard">
                     <p class="infoCardTitle">Last Name:</p>
-                    <p class="infoCardValue">Doe</p>
+                    <input id="editLastName" class="infoCardValue" type="text" placeholder="Last Name">
                 </div>
             </div>
 
             <div id="paymentInformation" class="paymentInfo hidden">
-                <p id="personalInfoTitle">Payment Information</p>
+                <p id="paymentInfoTitle">Payment Information</p>
+                <p class="statusDisplay" id="paymentStatus"></p>
+                <button class="saveBtn" id="savePaymentInfo" type="button">Save Changes</button>
+                <div class="infoCard">
+                    <p class="infoCardTitle">Card holder:</p>
+                    <input id="cardHolder" type="text" placeholder="Name">
+                </div>
                 <div class="infoCard">
                     <p class="infoCardTitle">Payment Method:</p>
                     <input id="paymentMethod" type="text" placeholder="1234 1234 1234 1234">
@@ -98,6 +107,23 @@
                 <div class="infoCard">
                     <p class="infoCardTitle">Shipping Address:</p>
                     <input id="shippingAddress" type="text" placeholder="12 Street Drive">
+                </div>
+                <div class="infoCard">
+                    <p class="infoCardTitle">City:</p>
+                    <input id="shippingCity" type="text" placeholder="City">
+                </div>
+                <div class="infoCard">
+                    <p class="infoCardTitle">Country:</p>
+                    <input id="shippingCountry" type="text" placeholder="Canada" value="Canada">
+                </div>
+                <div class="infoCard">
+                    <p class="infoCardTitle">Province:</p>
+                    <input id="shippingProvince" type="text" placeholder="ON">
+                </div>
+                <div class="infoCard">
+                    <p class="infoCardTitle">Postal Code:</p>
+                    <input id="shippingPostalCode" type="text" placeholder="ABC 123">
+                </div>
             </div>
 
         </div>

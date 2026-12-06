@@ -1,0 +1,23 @@
+# Python & Flask
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+instance/
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# Cloudflare / Node
+.wrangler/
+node_modules/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/

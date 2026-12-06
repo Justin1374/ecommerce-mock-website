@@ -45,6 +45,12 @@ body{
     border-style: solid;  
     outline: none;
 }
+#submitSearch{
+    width: 36px;
+    border-color: rgb(118, 118, 118);
+    border-style: solid;
+    border-left: none;
+}
 
 #filterMenu{
     display: flex;
@@ -143,6 +149,11 @@ body{
     width:100%;
     height:100%;
     object-fit: cover;
+}
+.productTitle{
+    overflow:hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 /* Product Card */

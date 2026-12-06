@@ -32,6 +32,11 @@ body{
     font-weight: bold;
     cursor: pointer;
 }
+#signOut{
+    background-color:orange !important;
+    color: black !important;
+}
+
 #navSidebar button:hover{
     transform: scale(1.1);
     color:orange;
@@ -41,11 +46,42 @@ body{
     color:orange;
 }
 
+.statusDisplay{
+    margin:0;
+    font-size: larger;
+    font-weight: bold;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+
+}
+.saveBtn{
+    width:18%;
+    height:35px;
+    align-self: flex-end;
+    min-width: 130px;
+    background-color:orange;
+    border-color: black;
+    border-style: solid;
+    border-radius: 10px;
+    font-weight: bold;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: larger;
+    cursor: pointer;
+}
+.saveBtn:hover{
+    transform: scale(1.1);
+}
+.saveBtn:active{
+    transform: scale(0.97);
+}
+
 #infoDisplay{
     display: flex;
     flex-direction: column;
     width: 100%;
     gap:15px;
+    overflow: scroll;
+    height:800px;
+    overflow-x: hidden
 }
 
 #displayHeader{
@@ -133,10 +169,11 @@ td {
     width:70%;
 }
 
-#personalInfoTitle{
+#personalInfoTitle, #paymentInfoTitle{
     font-size: 50px;
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
     font-weight: bold;
+    margin-bottom:0;
 }
 
 .infoCard{

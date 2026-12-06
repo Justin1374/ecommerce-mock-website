@@ -63,17 +63,17 @@
     border-bottom-color: goldenrod;
 }
 
-#registerInfo{
+#authInfo{
     display:flex;
     justify-content: center;
 }
-#registerInfo form{
+#authInfo form{
     display:flex;
     flex-direction: column;
     width:95%;
     gap:30px;
 }
-.registerInput{
+.formInput{
     display:flex;
     flex-direction: column;
     font-family: Arial, Helvetica, sans-serif;
@@ -81,14 +81,14 @@
     color:gray;
     gap:5px;
 }
-#registerInfo input{
+#authInfo input{
     height:50px;
     border-radius: 8px;
     border-style:solid;
     border-color:lightgray;
     font-size: large;
 }
-#registerInfoSubmit{
+#registerInfoSubmit, #signInInfoSubmit{
     background-color: orange;
     border:none;
     border-radius: 5px;
