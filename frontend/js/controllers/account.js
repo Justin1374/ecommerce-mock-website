@@ -1,4 +1,5 @@
 const AUTH_API = "http://127.0.0.1:5000/api/auth";
+const ORDERS_API = "http://127.0.0.1:5000/api/orders";
 
 let currentView = null;
 
@@ -97,12 +98,14 @@ async function loadAccount(){
         if (!resp.ok) {
             localStorage.removeItem("authToken");
             localStorage.removeItem("currentUser");
+            console.error("Failed to fetch orders:", resp.status, await resp.text());
             return;
         }
         const { user } = await resp.json();
         localStorage.setItem("currentUser", JSON.stringify(user));
         fillPersonalInfo(user);
         fillPaymentInfo(user);
+        await loadOrders();
     } catch (err) {
         console.error("Failed to load account:", err);
     }
@@ -206,8 +209,64 @@ paymentMethodInput?.addEventListener("blur", (e) => {
 
 document.addEventListener("DOMContentLoaded", loadAccount);
 
+//Load user's order history and overview stats
+async function loadOrders(){
+    const token = localStorage.getItem("authToken");
+    if (!token) return;
+
+    try {
+        const resp = await fetch(ORDERS_API, {
+            headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!resp.ok) return;
+
+        const { orders = [] } = await resp.json();
+        const ordersBody = document.getElementById("ordersBody");
+        const orderCount = document.getElementById("orderCount");
+        const totalSpent = document.getElementById("totalSpent");
+
+        if (ordersBody) {
+            ordersBody.innerHTML = "";
+            if (orders.length === 0) {
+                ordersBody.innerHTML = `<tr><td colspan="4">No orders yet.</td></tr>`;
+            }
+        }
+
+        let spent = 0;
+        for (const order of orders) {
+            spent += Number(order.total || 0);
+            const dateStr = order.created_at
+                ? new Date(order.created_at).toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                })
+                : "N/A";
+
+            if (ordersBody) {
+                const fragment = createOrderCard(order, dateStr);
+                ordersBody.appendChild(fragment);
+                // const card = await createOrderCard({
+                //     orderNum: order.id,
+                //     date: dateStr,
+                //     total: Number(order.total || 0).toFixed(2),
+                //     status: order.status || "Not Shipped",
+                // });
+                // ordersBody.appendChild(card);
+            }
+        }
+
+        if (orderCount) orderCount.textContent = orders.length;
+        if (totalSpent) totalSpent.textContent = `$${spent.toFixed(2)}`;
+    } catch (err) {
+        console.error("Failed to load orders:", err);
+    }
+}
+
 //Create order card
-async function createOrderCard(orderObject){
+function createOrderCard(orderObject, dateStr){
+    const fragment = document.createDocumentFragment();
+
     const card = document.createElement("tr");
     card.classList.add("orderCardRow");
     card.innerHTML = `
@@ -219,8 +278,8 @@ async function createOrderCard(orderObject){
         </td>
     `
 
-    card.querySelector(".orderNum").textContent = "#" + (orderObject.orderNum || "N/A");
-    card.querySelector(".date").textContent = orderObject.date || "N/A";
+    card.querySelector(".orderNum").textContent = "#" + (orderObject.id || "N/A");
+    card.querySelector(".date").textContent = dateStr || "N/A";
     card.querySelector(".total").textContent = "$" + (orderObject.total || 0.00);
     const status = card.querySelector(".status");
     status.textContent = orderObject.status || "N/A";
@@ -231,5 +290,76 @@ async function createOrderCard(orderObject){
         status.style.color = "green";
     }
 
-    return card;
+    // 2. Expandable details row
+    const detailsRow = document.createElement("tr");
+    detailsRow.classList.add("orderDetailsRow", "hidden");
+    detailsRow.innerHTML = `
+        <td colspan="4">
+            <div class="orderDetailsPanel">
+                <p class="orderDetailsHeading">Items in this order</p>
+                <ul class="orderItemsList"></ul>
+                <div class="orderMeta">
+                    <span><strong>Shipping:</strong> <span class="metaShipping"></span></span>
+                    <span><strong>Payment:</strong> <span class="metaPayment"></span></span>
+                    <span>
+                        <strong>Subtotal:</strong> <span class="metaSubtotal"></span> |
+                        <strong>Shipping:</strong> <span class="metaShippingCost"></span> |
+                        <strong>Tax:</strong> <span class="metaTax"></span>
+                    </span>
+                </div>
+            </div>
+        </td>
+    `;
+
+    // Populate itemized list using .textContent
+    const itemsList = detailsRow.querySelector(".orderItemsList");
+    const items = Array.isArray(orderObject.items) ? orderObject.items : [];
+
+    if (items.length === 0) {
+        const emptyLi = document.createElement("li");
+        emptyLi.classList.add("orderItemEntry");
+        emptyLi.textContent = "No item details recorded for this order.";
+        itemsList.appendChild(emptyLi);
+    } else {
+        for (const item of items) {
+            const qty = Number(item.quantity || 0);
+            const unitPrice = Number(item.unit_price || 0);
+            const lineTotal = (qty * unitPrice).toFixed(2);
+
+            const li = document.createElement("li");
+            li.classList.add("orderItemEntry");
+            li.innerHTML = `
+                <span class="orderItemName"></span>
+                <span class="orderItemPricing"><span class="itemCalc"></span><strong class="itemLineTotal"></strong></span>
+            `;
+
+            const brandText = item.brand ? ` (${item.brand})` : "";
+            li.querySelector(".orderItemName").textContent = `${item.product_name || ""}${brandText}`;
+            li.querySelector(".itemCalc").textContent = `${qty} × $${unitPrice.toFixed(2)} = `;
+            li.querySelector(".itemLineTotal").textContent = `$${lineTotal}`;
+
+            itemsList.appendChild(li);
+        }
+    }
+
+    // Populate order metadata using .textContent
+    const shippingParts = [orderObject.shipping_name, orderObject.shipping_address].filter(Boolean);
+    detailsRow.querySelector(".metaShipping").textContent = shippingParts.length ? shippingParts.join(" — ") : "N/A";
+    detailsRow.querySelector(".metaPayment").textContent = orderObject.payment_summary || "N/A";
+    detailsRow.querySelector(".metaSubtotal").textContent = `$${Number(orderObject.subtotal || 0).toFixed(2)}`;
+    detailsRow.querySelector(".metaShippingCost").textContent = `$${Number(orderObject.shipping_cost || 0).toFixed(2)}`;
+    detailsRow.querySelector(".metaTax").textContent = `$${Number(orderObject.tax || 0).toFixed(2)}`;
+
+    // Toggle visibility when clicking the order row
+    const toggleIcon = card.querySelector(".orderToggle");
+    card.addEventListener("click", () => {
+        const isNowHidden = detailsRow.classList.toggle("hidden");
+        toggleIcon.textContent = isNowHidden ? "▸" : "▾";
+    });
+
+    fragment.appendChild(card);
+    fragment.appendChild(detailsRow);
+    return fragment;
+
+    // return card;
 }

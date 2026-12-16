@@ -149,7 +149,7 @@ thead{
 tbody{
     background-color: ghostwhite;
 }
-#headerRow th {
+.headerRow th {
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
     
 }
@@ -206,4 +206,83 @@ td {
     width:50%;
     font-size: larger;
     font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+/* Expandable Order Rows */
+.orderCardRow {
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.orderCardRow:hover {
+    background-color: #ececf4;
+}
+
+.orderToggle {
+    display: inline-block;
+    width: 16px;
+    margin-right: 4px;
+    font-weight: bold;
+    color: orange;
+}
+
+.orderDetailsRow td {
+    padding: 0 12px 14px 12px;
+    background-color: ghostwhite;
+    border-bottom: 2px solid lightgray;
+}
+
+.orderDetailsPanel {
+    background-color: white;
+    border: 2px solid lightgray;
+    border-left: 4px solid orange;
+    border-radius: 5px;
+    padding: 12px 16px;
+    text-align: left;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+/* Expandable Order Rows */
+.orderDetailsHeading {
+    margin: 0 0 8px 0;
+    font-size: large;
+    font-weight: bold;
+}
+
+.orderItemsList {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 10px 0;
+}
+
+.orderItemEntry {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 6px 0;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: medium;
+}
+
+.orderItemEntry:last-child {
+    border-bottom: none;
+}
+
+.orderItemName {
+    font-weight: bold;
+}
+
+.orderItemPricing {
+    white-space: nowrap;
+}
+
+.orderMeta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 8px;
+    border-top: 1px solid lightgray;
+    font-size: medium;
+    color: #333;
 }

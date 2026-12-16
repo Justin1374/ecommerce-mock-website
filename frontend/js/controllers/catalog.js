@@ -1,5 +1,7 @@
 
 const API_BASE = "http://127.0.0.1:5000/api";
+const CART_API = "http://127.0.0.1:5000/api/cart";
+
 const results = document.getElementById("results");
 const searchContainer = document.getElementById("searchContainer");
 
@@ -105,6 +107,12 @@ async function createProductCard(productObject) {
   const price = pCard.querySelector(".productCardPrice");
   const description = pCard.querySelector(".productDescription");
   const productCardImg = pCard.querySelector(".productCardImg");
+  const productCardStock = pCard.querySelector(".productCardStock");
+  const addOrderToCart = pCard.querySelector(".addOrderToCart");
+  const quantityUp = pCard.querySelector("#quantityUp");
+  const quantityDown = pCard.querySelector("#quantityDown");
+  const qtyInput = pCard.querySelector(".quantitySelect");
+
 
   //Fill out information
   title.textContent = productObject.name;
@@ -113,30 +121,44 @@ async function createProductCard(productObject) {
   description.textContent = productObject.description;
   productCardImg.src = productObject.image_url;
 
-
-
   //Actual number of items in stock
-  const qty = pCard.querySelector(".qty");
+  const qty = pCard.querySelector(".qty"); //AMOUNT IN STOCK
   qty.textContent = productObject.quantity;
 
   //Stock status (In or Out of stock)
-  const productCardStock = pCard.querySelector(".productCardStock");
   if(!productObject.in_stock){
     productCardStock.textContent = productObject.stock_label;
     productCardStock.style.color = "red";
+    addOrderToCart.disabled = true;
   }
   else if(productObject.low_stock){
     productCardStock.textContent = productObject.stock_label;
     productCardStock.style.color = "orange";
+    addOrderToCart.disabled = false;
   }
   else{
     productCardStock.textContent = productObject.stock_label;
     productCardStock.style.color = "green";
+    addOrderToCart.disabled = false;
   }
 
   //Add to cart
-  const addOrderToCart = pCard.querySelector(".addOrderToCart");
-  addOrderToCart.addEventListener("click", addToCart)
+  addOrderToCart.addEventListener("click", () => {
+  const selectedQty = parseInt(qtyInput.value, 10);
+
+    if (!selectedQty || selectedQty < 1) {
+      alert("Please enter a quantity of at least 1.");
+      qtyInput.value = 1;
+      return;
+    }
+
+    if (selectedQty > parseInt(qty.textContent, 10)) {
+      alert(`Cannot add ${selectedQty} items, only ${parseInt(qty.textContent, 10)} in stock.`);
+      return;
+    }
+
+    addToCart(productObject.item_id, selectedQty, addOrderToCart);
+});
 
   //Close productCard
   const closeProductCard = pCard.querySelector(".closeProductCard");
@@ -144,22 +166,37 @@ async function createProductCard(productObject) {
     document.querySelector(".productViewCard").remove();
   })
 
-  const numberInput = pCard.querySelector(".quantitySelect");
+  // Stock status & input bounds
+  if (!productObject.in_stock || parseInt(qty.textContent, 10) <= 0) {
+    productCardStock.textContent = productObject.stock_label;
+    productCardStock.style.color = "red";
+    qtyInput.value = 0;
+    qtyInput.disabled = true;
+    quantityDown.disabled = true;
+    quantityUp.disabled = true;
+    addOrderToCart.disabled = true;
+  } else {
+    productCardStock.textContent = productObject.stock_label;
+    productCardStock.style.color = productObject.low_stock ? "orange" : "green";
+    qtyInput.disabled = false;
+    qtyInput.min = 1;
+    qtyInput.max = parseInt(qty.textContent, 10);
+    qtyInput.value = 1;
+    quantityUp.disabled = false;
+    quantityDown.disabled = false;
+    addOrderToCart.disabled = false;
+  }
 
-  pCard.querySelector("#quantityUp").addEventListener("click", () => {
-    numberInput.stepUp();
+  quantityUp.addEventListener("click", () => {
+    qtyInput.stepUp();
   });
 
-  pCard.querySelector("#quantityDown").addEventListener("click", () => {
-    numberInput.stepDown();
+  quantityDown.addEventListener("click", () => {
+    qtyInput.stepDown();
   });
 
   document.body.appendChild(pCard);
 
-}
-
-function addToCart(){
-  console.log("Added to cart")
 }
 
 
@@ -235,4 +272,65 @@ async function renderProducts(products){
 
 async function search(){
   updateCatalog();
+}
+
+//Cart related stuff (adding items to cart)
+
+function getGuestSessionId() {
+    let guestId = localStorage.getItem("guestSessionId");
+    if (!guestId) {
+        guestId = crypto.randomUUID
+            ? crypto.randomUUID()
+            : `guest_${Date.now()}_${Math.random().toString(36).slice(2)}`;
+        localStorage.setItem("guestSessionId", guestId);
+    }
+    return guestId;
+}
+
+function getCartHeaders() {
+    const headers = {
+        "Content-Type": "application/json",
+        "X-Guest-Session-Id": getGuestSessionId(),
+    };
+    const token = localStorage.getItem("authToken");
+    if (token) {
+        headers.Authorization = `Bearer ${token}`;
+    }
+    return headers;
+}
+
+async function addToCart(itemId, quantity = 1, buttonEl = null) {
+    if (buttonEl) buttonEl.disabled = true;
+
+    try {
+        const resp = await fetch(`${CART_API}/items`, {
+            method: "POST",
+            headers: getCartHeaders(),
+            body: JSON.stringify({ item_id: itemId, quantity }),
+        });
+        const data = await resp.json();
+
+        if (!resp.ok) {
+            // Shows stock errors like "Only 3 in stock for Blue Hoodie."
+            alert(data.error || "Could not add item to cart.");
+            return;
+        }
+
+        // Optional: if your header has a cart count badge, update it from data.total_qty
+        const cartBadge = document.getElementById("cartCount");
+        if (cartBadge) cartBadge.textContent = data.total_qty;
+
+        if (buttonEl) {
+            const originalText = buttonEl.textContent;
+            buttonEl.textContent = "Added!";
+            setTimeout(() => {
+                buttonEl.textContent = originalText;
+            }, 900);
+        }
+    } catch (err) {
+        console.error("Add to cart error:", err);
+        alert("Could not connect to server.");
+    } finally {
+        if (buttonEl) buttonEl.disabled = false;
+    }
 }

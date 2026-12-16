@@ -1,12 +1,21 @@
-from flask import Flask, jsonify, request, make_response
+import os
+from flask import Flask, jsonify, request, make_response, send_from_directory
 from config import Config
 from controllers.catalog_controller import catalog_bp
 from controllers.auth_controller import auth_bp
+from controllers.cart_controller import cart_bp
+from controllers.order_controller import order_bp
+from controllers.admin_controller import admin_bp
 
 
 def create_app() -> Flask:
     app = Flask(__name__)
     app.config.from_object(Config)
+    app.register_blueprint(cart_bp)
+    app.register_blueprint(order_bp)
+    app.register_blueprint(admin_bp)
+
+    uploads_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "uploads")
 
     def _apply_cors_headers(response):
         response.headers["Access-Control-Allow-Origin"] = "*"
@@ -31,6 +40,10 @@ def create_app() -> Flask:
     @app.route("/api/health", methods=["GET"])
     def health():
         return jsonify({"status": "ok"}), 200
+
+    @app.route("/uploads/<path:filename>", methods=["GET"])
+    def serve_uploaded_file(filename):
+        return send_from_directory(uploads_root, filename)
 
     @app.errorhandler(Exception)
     def handle_unexpected_error(err):

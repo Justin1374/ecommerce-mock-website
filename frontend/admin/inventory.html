@@ -4,100 +4,120 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Store Name</title>
+    <title>Store Name - Inventory</title>
 
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/inventory.css">
     <link rel="stylesheet" href="../css/header.css">
-    
 </head>
 
 <body>
-<main class="store-main">
-    <div class="toolbar">
-        <h1 class="page-heading">Inventory Management</h1>
-        <a class="button primary-button">Add Product</a>
-    </div>
+<div class="adminLayout">
+    <aside class="sidebar">
+        <h2>Website name</h2>
+        <a href="dashboard.html">▣ Dashboard</a>
+        <a href="sales.html">▤ Sales History</a>
+        <a class="active" href="inventory.html">▣ Inventory</a>
+        <a href="users.html">♙ Customer Accounts</a>
+        <a class="logout" href="../registration.html">Logout</a>
+    </aside>
 
-    <section class="stats-grid three">
-        <div class="stat-card"><strong>156</strong><span class="muted">Total Products</span></div>
-        <div class="stat-card"><strong>8</strong><span class="muted">Low Stock</span></div>
-        <div class="stat-card"><strong>2</strong><span class="muted">Out of Stock</span></div>
-    </section>
+    <main class="adminMain">
+        <div class="toolbar">
+            <h1 class="page-heading" style="margin-bottom: 0;">Inventory Management</h1>
+            <button id="openAddProductBtn" type="button" class="primary-button">Add Product</button>
+        </div>
 
-    <div class="toolbar">
-        <input class="search" type="search" placeholder="Search products..." aria-label="Search products">
-        <select style="width: 190px" aria-label="Filter by category">
-            <option>All Categories</option><option>Electronics</option><option>Clothing</option><option>Accessories</option>
-        </select>
-    </div>
+        <section class="stats-grid three">
+            <div class="statCard"><strong id="statTotalProducts">0</strong><span class="muted">Total Products</span></div>
+            <div class="statCard"><strong id="statLowStock">0</strong><span class="muted">Low Stock</span></div>
+            <div class="statCard"><strong id="statOutOfStock">0</strong><span class="muted">Out of Stock</span></div>
+        </section>
 
-    <section class="table-panel">
-        <table>
-            <thead><tr><th>Product</th><th>Brand</th><th>Stock</th><th>Price</th><th>Category</th><th>Action</th></tr></thead>
-            <tbody>
-                <tr>
-                    <td><div class="product-cell">Wireless Headphones</div></td>
-                    <td>Sony</td><td>24</td><td>$0.00</td><td>Electronics</td><td><a class="button small-button">Edit</a></td>
-                </tr>
-                <tr>
-                    <td><div class="product-cell">Keyboard</div></td>
-                    <td>Logitech</td><td>8</td><td>$0.00</td><td>Electronics</td><td><a class="button small-button">Edit</a></td>
-                </tr>
-                <tr>
-                    <td><div class="product-cell">Monitor</div></td>
-                    <td>Samsung</td><td><span class="status out">0</span></td><td>$0.00</td><td>Electronics</td><td><a class="button small-button">Edit</a></td>
-                </tr>
-            </tbody>
-        </table>
-    </section>
-</main>
+        <div class="toolbar">
+            <input id="inventorySearch" class="search" type="search" placeholder="Search products..." aria-label="Search products">
+            <select id="inventoryCategoryFilter" style="width: 190px" aria-label="Filter by category">
+                <option value="all">All Categories</option>
+            </select>
+        </div>
 
-<!-- Sub views for adding products and editing products -->
- <!-- Add products sub view -->
-    <section class="addProductMenu hidden">
-        <form class="product-form">
-            <label class="upload-area">
+        <section class="table-panel">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Brand</th>
+                        <th>Stock</th>
+                        <th>Price</th>
+                        <th>Category</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryTableBody">
+                    <tr><td colspan="6" class="muted">Loading inventory...</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+
+<!-- Add / Edit Product Modal -->
+<div id="productModalBackdrop" class="modal-backdrop hidden">
+    <section class="addProductMenu" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+        <div class="modal-header">
+            <h2 id="productModalTitle">Add Product</h2>
+            <button id="closeProductModalIcon" type="button" class="secondary-button" aria-label="Close modal">✕</button>
+        </div>
+
+        <form id="productForm" class="product-form">
+            <label id="uploadArea" class="upload-area">
                 <span>
-                    <span style="display:block;font-size:32px">☁</span>
+                    <img id="productImagePreview" class="image-preview hidden" alt="Product preview">
+                    <span id="uploadPlaceholderIcon" style="display:block;font-size:32px">☁</span>
                     <strong>Upload Product Image</strong><br>
-                    <span class="muted">or drag and drop</span>
-                    <input type="file" accept="image/*" name="productImage">
+                    <span class="muted">PNG, JPG, GIF, or WebP (or drag and drop)</span>
+                    <input id="productImageInput" type="file" accept="image/*" name="productImage">
                 </span>
             </label>
 
             <div class="form-fields">
                 <label>Product Name
-                    <input type="text" name="productName" placeholder="Enter product name" required="">
+                    <input id="productName" type="text" name="productName" placeholder="Enter product name" required>
                 </label>
                 <label>Brand
-                    <input type="text" name="brand" placeholder="Enter brand">
+                    <input id="productBrand" type="text" name="brand" placeholder="Enter brand">
                 </label>
                 <label>Category
-                    <select name="category" required="">
+                    <select id="productCategory" name="category" required>
                         <option value="">Select Category</option>
-                        <option>Headwear</option>
-                        <option>Sweaters</option>
-                        <option>Tops</option>
-                        <option>Pants</option>
-                        <option>Accessories</option>
+                        <option value="Headwear">Headwear</option>
+                        <option value="Sweaters">Sweaters</option>
+                        <option value="Tops">Tops</option>
+                        <option value="Pants">Pants</option>
+                        <option value="Accessories">Accessories</option>
                     </select>
                 </label>
-                <label>Price
-                    <input type="number" name="price" min="0" step="0.01" placeholder="0.00" required="">
-                </label>
+                <div class="two-col-fields">
+                    <label>Price ($)
+                        <input id="productPrice" type="number" name="price" min="0" step="0.01" placeholder="0.00" required>
+                    </label>
+                    <label>Stock Quantity
+                        <input id="productQuantity" type="number" name="quantity" min="0" step="1" placeholder="0" required>
+                    </label>
+                </div>
                 <label>Description
-                    <textarea name="description" placeholder="Enter product description"></textarea>
+                    <textarea id="productDescription" name="description" placeholder="Enter product description"></textarea>
                 </label>
                 <div class="form-actions">
-                    <a class="button secondary-button" href="inventory.html">Cancel</a>
-                    <button class="primary-button" type="submit">Save Product</button>
+                    <button id="cancelProductModalBtn" type="button" class="secondary-button">Cancel</button>
+                    <button id="saveProductBtn" class="primary-button" type="submit">Save Product</button>
                 </div>
             </div>
         </form>
     </section>
+</div>
 
-<!-- Edit products sub view -->
-
+<script src="../js/adminCommon.js"></script>
+<script src="../js/adminInventory.js"></script>
 </body>
 </html>

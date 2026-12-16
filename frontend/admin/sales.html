@@ -4,43 +4,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Store Name</title>
+    <title>Store Name - Sales History</title>
 
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/sales.css">
     <link rel="stylesheet" href="../css/header.css">
-    
 </head>
 
 <body>
-    <main class="store-main">
-    <div class="toolbar">
-        <h1 class="page-heading">Sales History</h1>
-        <select aria-label="Sales date range" style="width: 180px">
-            <option>Last 6 Months</option>
-            <option>Last 30 Days</option>
-            <option>Last 12 Months</option>
-            <option>All Time</option>
-        </select>
-    </div>
+<div class="adminLayout">
+    <aside class="sidebar">
+        <h2>Website name</h2>
+        <a href="dashboard.html">▣ Dashboard</a>
+        <a class="active" href="sales.html">▤ Sales History</a>
+        <a href="inventory.html">▣ Inventory</a>
+        <a href="users.html">♙ Customer Accounts</a>
+        <a class="logout" href="../registration.html">Logout</a>
+    </aside>
 
-    <section class="stats-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
-        <div class="stat-card"><strong>$0.00</strong><span class="muted">Total Revenue</span></div>
-        <div class="stat-card"><strong>842</strong><span class="muted">Total Orders</span></div>
-    </section>
+    <main class="adminMain">
+        <div class="toolbar">
+            <h1 class="page-heading" style="margin-bottom: 0;">Sales History</h1>
+            <div class="sales-filters">
+                <input id="filterCustomer" class="search" type="search" placeholder="Filter by customer..." aria-label="Filter by customer">
+                <input id="filterProduct" class="search" type="search" placeholder="Filter by product..." aria-label="Filter by product">
+                <select id="filterRange" aria-label="Sales date range">
+                    <option value="6m">Last 6 Months</option>
+                    <option value="30d">Last 30 Days</option>
+                    <option value="12m">Last 12 Months</option>
+                    <option value="all" selected>All Time</option>
+                </select>
+                <input id="filterStartDate" type="date" aria-label="Start date" title="Start date">
+                <input id="filterEndDate" type="date" aria-label="End date" title="End date">
+                <button id="resetFiltersBtn" type="button" class="secondary-button">Reset</button>
+            </div>
+        </div>
 
-    <section class="table-panel customScroll">
-        <table>
-            <thead><tr><th>Order #</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
-            <tbody>
-                <tr><td>#1024</td><td>John Doe</td><td>Nov 20, 2026</td><td>$263.97</td><td><span class="status">Shipped</span></td></tr>
-                <tr><td>#1023</td><td>Jane Smith</td><td>Nov 15, 2026</td><td>$80.99</td><td><span class="status">Delivered</span></td></tr>
-                <tr><td>#1022</td><td>Alex Brown</td><td>Nov 08, 2026</td><td>$129.99</td><td><span class="status">Delivered</span></td></tr>
-            </tbody>
-        </table>
-    </section>
-</main>
+        <section class="stats-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+            <div class="statCard"><strong id="statTotalRevenue">$0.00</strong><span class="muted">Total Revenue</span></div>
+            <div class="statCard"><strong id="statTotalOrders">0</strong><span class="muted">Total Orders</span></div>
+        </section>
 
+        <section class="table-panel customScroll">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order #</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody id="salesTableBody">
+                    <tr><td colspan="6" class="muted">Loading orders...</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+</div>
+
+<script src="../js/adminCommon.js"></script>
+<script src="../js/adminSales.js"></script>
 </body>
 
 </html>

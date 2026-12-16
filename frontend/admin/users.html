@@ -9,31 +9,193 @@
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/users.css">
     <link rel="stylesheet" href="../css/header.css">
-    
 </head>
 
 <body>
-    <main class="store-main">
-    <div class="toolbar">
-        <h1 class="page-heading">Customer Accounts</h1>
+    <div class="adminLayout">
+        <aside class="sidebar">
+            <h2>Website name</h2>
+            <a href="dashboard.html">▣ Dashboard</a>
+            <a href="sales.html">▤ Sales History</a>
+            <a href="inventory.html">▣ Inventory</a>
+            <a class="active" href="users.html">♙ Customer Accounts</a>
+            <a class="logout" id="adminLogoutLink" href="../registration.html">Logout</a>
+        </aside>
+
+        <main class="adminMain">
+            <div class="toolbar">
+                <h1 class="page-heading" style="margin: 0;">Customer Accounts</h1>
+                <div class="toolbar-controls">
+                    <input
+                        type="search"
+                        id="userSearchInput"
+                        class="search"
+                        placeholder="Search name, username, email, or address..."
+                        autocomplete="off"
+                    >
+                    <select id="roleFilterSelect" aria-label="Filter by role">
+                        <option value="all">All Accounts</option>
+                        <option value="customer">Customers</option>
+                        <option value="admin">Admins</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="pageFeedback" class="feedback-banner hidden" role="status"></div>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <strong id="statTotalCustomers">0</strong>
+                    <span class="muted">Total Customers</span>
+                </div>
+                <div class="stat-card">
+                    <strong id="statTotalAccounts">0</strong>
+                    <span class="muted">Total Accounts</span>
+                </div>
+                <div class="stat-card">
+                    <strong id="statOrderingCustomers">0</strong>
+                    <span class="muted">Customers With Orders</span>
+                </div>
+                <div class="stat-card">
+                    <strong id="statTotalSpend">$0.00</strong>
+                    <span class="muted">Lifetime Customer Spend</span>
+                </div>
+            </section>
+
+            <section class="table-panel">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Shipping Address</th>
+                            <th>Orders / Spend</th>
+                            <th>Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td colspan="5" class="muted" style="text-align: center; padding: 28px;">
+                                Loading customer accounts...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
     </div>
 
-    <section class="stats-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
-        <div class="stat-card"><strong>0</strong><span class="muted">Total Customers</span></div>
-    </section>
+    <!-- Customer Detail & Order History Modal -->
+    <div id="userDetailModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+        <div class="modal-box modal-wide">
+            <div class="modal-header">
+                <h3 id="detailModalTitle">Customer Details</h3>
+                <button type="button" class="modal-close" data-close-modal="userDetailModal" aria-label="Close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="detailProfileGrid" class="detail-grid"></div>
 
-    <section class="table-panel customScroll">
-        <table>
-            <thead><tr><th>Name</th><th>Shipping Address</th><th>Delete</th></tr></thead>
-            <tbody>
-                <tr><td>John Doe</td><td>Nov 20, 2026</td><td><button>Remove</button></td></tr>
-                <tr><td>Jane Smith</td><td>Nov 15, 2026</td><td><button>Remove</button></td></tr>
-                <tr><td>Alex Brown</td><td>Nov 08, 2026</td><td><button>Remove</button></td></tr>
-            </tbody>
-        </table>
-    </section>
-</main>
+                <h4 class="modal-subheading">Order History</h4>
+                <div class="modal-table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order #</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="detailOrdersBody"></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="form-actions modal-footer">
+                <button type="button" class="secondary-button" data-close-modal="userDetailModal">Close</button>
+            </div>
+        </div>
+    </div>
 
+    <!-- Edit Customer Account Modal -->
+    <div id="editUserModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="editModalTitle">Edit Account</h3>
+                <button type="button" class="modal-close" data-close-modal="editUserModal" aria-label="Close">&times;</button>
+            </div>
+            <form id="editUserForm" class="modal-body form-fields">
+                <input type="hidden" id="editUserId">
+
+                <div class="two-col-fields">
+                    <label>
+                        First Name
+                        <input type="text" id="editFirstName" required>
+                    </label>
+                    <label>
+                        Last Name
+                        <input type="text" id="editLastName" required>
+                    </label>
+                </div>
+
+                <div class="two-col-fields">
+                    <label>
+                        Username
+                        <input type="text" id="editUsername" required>
+                    </label>
+                    <label>
+                        Phone
+                        <input type="text" id="editPhone" placeholder="Optional">
+                    </label>
+                </div>
+                
+                <label>
+                    Street Address
+                    <input type="text" id="editStreet" placeholder="123 Main St">
+                </label>
+                
+                <div class="two-col-fields">
+                    <label>
+                        City
+                        <input type="text" id="editCity">
+                    </label>
+                    <label>
+                        Province
+                        <input type="text" id="editProvince">
+                    </label>
+                </div>
+                
+                <div class="two-col-fields">
+                    <label>
+                        Postal Code
+                        <input type="text" id="editPostalCode">
+                    </label>
+                    <label>
+                        Country
+                        <input type="text" id="editCountry">
+                    </label>
+                </div>
+                
+                <label>
+                    Role
+                    <select id="editRole">
+                        <option value="customer">Customer</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </label>
+
+                <p id="editFormError" class="feedback-banner error hidden"></p>
+
+                <div class="form-actions">
+                    <button type="button" class="secondary-button" data-close-modal="editUserModal">Cancel</button>
+                    <button type="submit" id="saveUserBtn" class="primary-button">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/adminCommon.js"></script>
+    <script src="../js/adminUsers.js"></script>
 </body>
 
 </html>

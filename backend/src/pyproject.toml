@@ -1,0 +1,20 @@
+[project]
+name = "estore-backend"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "flask",
+    "flask-cors",
+    "httpx",
+    "requests",
+    "python-dotenv",
+    "PyJWT",
+    "Werkzeug",
+
+]
+
+[dependency-groups]
+dev = [
+    "workers-py",
+    "workers-runtime-sdk",
+]

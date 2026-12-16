@@ -19,6 +19,14 @@ class BaseUserDAO(ABC):
     def update_user(self, user_id: str, payload: dict) -> dict | None:
         raise NotImplementedError
 
+    @abstractmethod
+    def get_all_users(self) -> list[dict]:
+        pass
+
+    @abstractmethod
+    def delete_user(self, user_id: str) -> bool:
+        pass
+
 
 class SupabaseUserDAO(BaseUserDAO):
     def __init__(self):
@@ -37,7 +45,7 @@ class SupabaseUserDAO(BaseUserDAO):
     def get_by_id(self, user_id: str) -> dict | None:
         params = [
             ("select", "*"),
-            ("id", f"eq.{user_id}"),  # Change "id" to "user_id" if your PK column is user_id
+            ("id", f"eq.{user_id}"),
             ("limit", "1"),
         ]
         rows = self.db.select(self.table, params=params)
@@ -54,3 +62,13 @@ class SupabaseUserDAO(BaseUserDAO):
             payload,
         )
         return rows[0] if rows else None
+
+    def get_all_users(self) -> list[dict]:
+        return self.db.select(
+            self.table,
+            [("select", "*"), ("order", "created_at.desc")],
+        )
+
+    def delete_user(self, user_id: str) -> bool:
+        rows = self.db.delete(self.table, [("id", f"eq.{user_id}")])
+        return len(rows) > 0

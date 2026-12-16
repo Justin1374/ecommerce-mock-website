@@ -19,7 +19,6 @@
         <a class="active" href="dashboard.html">▣ Dashboard</a>
         <a href="sales.html">▤ Sales History</a>
         <a href="inventory.html">▣ Inventory</a>
-        <!-- <a href="add-product.html">▧ Product Management</a> -->
         <a href="users.html">♙ Customer Accounts</a>
         <a class="logout" href="../registration.html">Logout</a>
     </aside>
@@ -28,16 +27,16 @@
         <h1 class="page-heading">Dashboard</h1>
 
         <section class="stats-grid">
-            <div class="statCard"><span class="statIcon">🛒</span><strong>$12,540</strong><span class="muted">Total Sales</span></div>
-            <div class="statCard"><span class="statIcon">▢</span><strong>842</strong><span class="muted">Total Orders</span></div>
-            <div class="statCard"><span class="statIcon">♙</span><strong>1,248</strong><span class="muted">Customers</span></div>
-            <div class="statCard"><span class="statIcon">◇</span><strong>156</strong><span class="muted">Products</span></div>
+            <div class="statCard"><span class="statIcon">🛒</span><strong id="statTotalSales">$0</strong><span class="muted">Total Sales</span></div>
+            <div class="statCard"><span class="statIcon">▢</span><strong id="statTotalOrders">0</strong><span class="muted">Total Orders</span></div>
+            <div class="statCard"><span class="statIcon">♙</span><strong id="statTotalCustomers">0</strong><span class="muted">Customers</span></div>
+            <div class="statCard"><span class="statIcon">◇</span><strong id="statTotalProducts">0</strong><span class="muted">Products</span></div>
         </section>
 
         <section class="dashboard-grid">
             <div class="panel">
                 <h3>Sales Overview</h3>
-                <svg class="chart" viewBox="0 0 600 220" role="img" aria-label="Sales overview line chart">
+                <svg id="salesChart" class="chart" viewBox="0 0 600 220" role="img" aria-label="Sales overview line chart">
                     <g stroke="#e8e8e8" stroke-width="1">
                         <line x1="35" y1="25" x2="585" y2="25"></line>
                         <line x1="35" y1="75" x2="585" y2="75"></line>
@@ -64,5 +63,7 @@
         </section>
     </main>
 </div>
+<script src="../js/adminCommon.js"></script>
+<script src="../js/adminDashboard.js"></script>
 </body>
 </html>

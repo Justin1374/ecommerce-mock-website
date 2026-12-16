@@ -48,6 +48,13 @@ class SupabaseProductDAO(BaseProductDAO):
         rows = self.db.select(self.table, [("select", "*"), ("item_id", f"eq.{item_id}")])
         return rows[0] if rows else None
 
+    def get_by_ids(self, item_ids: List[str]) -> List[dict]:
+        unique_ids = list(dict.fromkeys(i for i in item_ids if i))
+        if not unique_ids:
+            return []
+        formatted = ",".join(f'"{i}"' for i in unique_ids)
+        return self.db.select(self.table, [("select", "*"), ("item_id", f"in.({formatted})")])
+
     def create(self, product_data: dict) -> dict:
         rows = self.db.insert(self.table, product_data)
         return rows[0]

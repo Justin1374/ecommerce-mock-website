@@ -1,8 +1,29 @@
 const AUTH_API = "http://127.0.0.1:5000/api/auth";
+const CART_API = "http://127.0.0.1:5000/api/cart";
 
 function saveSession(data) {
   localStorage.setItem("authToken", data.token);
   localStorage.setItem("currentUser", JSON.stringify(data.user));
+}
+
+async function mergeGuestCart(token) {
+  const guestId = localStorage.getItem("guestSessionId");
+  if (!token || !guestId) return;
+
+  try {
+    const resp = await fetch(`${CART_API}/merge`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "X-Guest-Session-Id": guestId,
+      },
+    });
+    if (resp.ok) {
+      localStorage.removeItem("guestSessionId");
+    }
+  } catch (err) {
+    console.error("Failed to merge guest cart:", err);
+  }
 }
 
 function showError(elementId, message) {
@@ -68,10 +89,15 @@ registerBtn.addEventListener("click",registerMode)
       }
 
       saveSession(data);
-      window.location.href = "catalog.html";
+      await mergeGuestCart(data.token);
+      if (data.user && data.user.role === "admin") {
+        window.location.href = "admin/dashboard.html";
+      } else {
+        window.location.href = "catalog.html";
+      }
     } catch (err) {
-      console.error("Registration error:", err);
-      showError("registerError", "Could not connect to the server.");
+      console.error("Sign-in error:", err);
+      showError("signInError", "Could not connect to the server.");
     }
     })
 
@@ -99,11 +125,13 @@ registerBtn.addEventListener("click",registerMode)
       const data = await response.json();
 
       if (!response.ok) {
-        showError("signInError", data.error || "Failed to sign in.");
+        showError("registerError", data.error || "Failed to sign in.");
         return;
       }
 
       saveSession(data);
+      sessionStorage.setItem("saveDefaultsOnCheckout", "true");
+      await mergeGuestCart(data.token);
       window.location.href = "catalog.html";
     } catch (err) {
       console.error("Registration error:", err);
