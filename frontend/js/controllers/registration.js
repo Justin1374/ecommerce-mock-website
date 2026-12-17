@@ -1,4 +1,4 @@
-import { API_BASE_URL } from "../config/api";
+import { API_BASE_URL } from "/api.js";
 
 const AUTH_API = `${API_BASE_URL}/api/auth`;
 const CART_API = `${API_BASE_URL}/api/cart`;
