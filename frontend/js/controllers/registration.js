@@ -93,9 +93,9 @@ registerBtn.addEventListener("click",registerMode)
       saveSession(data);
       await mergeGuestCart(data.token);
       if (data.user && data.user.role === "admin") {
-        window.location.href = "admin/dashboard.html";
+        window.location.href = "/admin/dashboard.html";
       } else {
-        window.location.href = "catalog.html";
+        window.location.href = "/catalog.html";
       }
     } catch (err) {
       console.error("Sign-in error:", err);
@@ -134,7 +134,7 @@ registerBtn.addEventListener("click",registerMode)
       saveSession(data);
       sessionStorage.setItem("saveDefaultsOnCheckout", "true");
       await mergeGuestCart(data.token);
-      window.location.href = "catalog.html";
+      window.location.href = "/catalog.html";
     } catch (err) {
       console.error("Registration error:", err);
       showError("registerError", "Could not connect to the server.");

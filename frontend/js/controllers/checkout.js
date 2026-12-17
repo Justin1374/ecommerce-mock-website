@@ -74,7 +74,7 @@ function showStatus(message, isError = true, showRetryQuit = false) {
         quitBtn.type = "button";
         quitBtn.textContent = "Quit to Cart";
         quitBtn.addEventListener("click", () => {
-            window.location.href = "cartView.html";
+            window.location.href = "/cartView.html";
         });
 
         actions.append(retryBtn, quitBtn);
@@ -348,8 +348,8 @@ function renderOrderConfirmation(order) {
             <p>Taxes: $${Number(order.tax).toFixed(2)}</p>
             <p><strong>Total Paid: $${Number(order.total).toFixed(2)}</strong></p>
             <div style="margin-top: 16px; display: flex; gap: 10px;">
-                <button type="button" onclick="window.location.href='account.html'">View Order History</button>
-                <button type="button" onclick="window.location.href='catalog.html'">Continue Shopping</button>
+                <button type="button" onclick="window.location.href='/account.html'">View Order History</button>
+                <button type="button" onclick="window.location.href='/catalog.html'">Continue Shopping</button>
             </div>
         </div>
     `;

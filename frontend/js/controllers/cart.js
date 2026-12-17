@@ -139,6 +139,6 @@ async function removeItem(itemId) {
 document.addEventListener("DOMContentLoaded", () => {
     loadCart();
     document.getElementById("catalog")?.addEventListener("click", () => {
-        window.location.href = "catalog.html";
+        window.location.href = "/catalog.html";
     });
 });
