@@ -1,9 +1,27 @@
 import httpx
-from werkzeug.security import generate_password_hash, check_password_hash
+import hashlib
+import hmac
+import secrets
 from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
 from config import Config
 from dao.user_dao import BaseUserDAO, SupabaseUserDAO
 
+
+def hash_password(password: str) -> str:
+        salt = secrets.token_hex(16)
+        digest = hmac.new(salt.encode("utf-8"), password.encode("utf-8"), hashlib.sha256).hexdigest()
+        return f"hmac_sha256${salt}${digest}"
+
+
+def verify_password(stored_hash: str, password: str) -> bool:
+    try:
+        scheme, salt, expected_digest = stored_hash.split("$", 2)
+    except (ValueError, AttributeError):
+        return False
+    if scheme != "hmac_sha256":
+        return False
+    actual_digest = hmac.new(salt.encode("utf-8"), password.encode("utf-8"), hashlib.sha256).hexdigest()
+    return hmac.compare_digest(actual_digest, expected_digest)
 
 class AuthService:
     EDITABLE_FIELDS = {
@@ -73,7 +91,7 @@ class AuthService:
             "first_name": first_name,
             "last_name": last_name,
             "email": email,
-            "password_hash": generate_password_hash(password, method="pbkdf2:sha256"),
+            "password_hash": hash_password(password),
         }
 
         try:
@@ -93,7 +111,7 @@ class AuthService:
         email = email.strip().lower()
         user = self.user_dao.get_by_email(email)
 
-        if not user or not check_password_hash(user["password_hash"], password):
+        if not user or not verify_password(user["password_hash"], password):
             raise PermissionError("Invalid email or password.")
 
         return {
