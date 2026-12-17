@@ -18,14 +18,22 @@ header.innerHTML = `
     <button id="cartBtn" onclick="window.location.href='/cartView.html'"><img src="resources/images/cartIcon.png"></button>
 </div>
 `
+//In memory cart
+let cart = [];
 
+function syncRegisterButton() {
+    const registerBtn = document.getElementById("registerBtn");
+    if (!registerBtn) return;
+
+    const isSignedIn = Boolean(localStorage.getItem("authToken"));
+    registerBtn.style.display = isSignedIn ? "none" : "";
+}
 
 //Add header to document once its fully loaded
 document.addEventListener('DOMContentLoaded', () => {
   document.body.prepend(header);
+  syncRegisterButton();
 });
 
-//In memory cart
-let cart = [];
+window.addEventListener("storage", syncRegisterButton);
 
-//In memory purchase history
