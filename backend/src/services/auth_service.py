@@ -73,7 +73,7 @@ class AuthService:
             "first_name": first_name,
             "last_name": last_name,
             "email": email,
-            "password_hash": generate_password_hash(password),
+            "password_hash": generate_password_hash(password, method="pbkdf2:sha256"),
         }
 
         try:
