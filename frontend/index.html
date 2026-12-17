@@ -17,31 +17,67 @@
 <div id="homeBannerSlideshow">
     <img id="homeBannerImg" src="resources/images/shopHomeBanner.jpg">
     <div id="homeMainText">
-        <p id="splashText">Website Opening Statement</p>
-        <p id="shopDescription">Website description</p>
-        <button id="openShopHomeBtn">Shop Now</button>
+        <p id="splashText">Modern Essentials. Refined Detail.</p>
+        <p id="shopDescription">Curated fashion and everyday staples from brands that care about fit, fabric, and finish.</p>
+        <button id="openShopHomeBtn" onclick="window.location.href='/catalog.html'">Shop Now</button>
     </div>
 </div>
 
     <div id="shopFeatures">
         <div class="featureBox">
-            <img>
-            <p>Free Shipping</p>
+            <div class="featureIconWrap">
+                <img class="featureIcon" src="resources/images/freeShippingIcon.png" alt="Free Shipping">
+            </div>
+            <h3 class="featureTitle">Free Shipping</h3>
+            <p class="featureDesc">Complimentary standard delivery on all orders over $100, packed with care and tracked to your door.</p>
         </div>
 
         <div class="featureBox">
-            <img>
-            <p>Special Offers</p>
+            <div class="featureIconWrap">
+                <img class="featureIcon" src="resources/images/specialOffersIcon.png" alt="Special Offers">
+            </div>
+            <h3 class="featureTitle">Special Offers</h3>
+            <p class="featureDesc">Seasonal markdowns, curated bundle savings, and early access to limited-run pieces throughout the year.</p>
         </div>
 
         <div class="featureBox">
-            <img>
-            <p>Secure Checkout</p>
+            <div class="featureIconWrap">
+                <img class="featureIcon" src="resources/images/secureCheckoutIcon.png" alt="Secure Checkout">
+            </div>
+            <h3 class="featureTitle">Secure Checkout</h3>
+            <p class="featureDesc">Protected payments and encrypted account handling so every order is fast, smooth, and worry-free.</p>
         </div>
     </div>
 
     <div id="newOffers">
+        <div class="offersHeader">
+            <p class="offersEyebrow">Curated Highlights</p>
+            <h2 class="offersHeading">Current Offers &amp; Seasonal Picks</h2>
+            <p class="offersSubtext">Explore fresh arrivals and member favorites selected for everyday versatility.</p>
+        </div>
 
+        <div class="offersGrid">
+            <div class="offerCard">
+                <span class="offerTag">New Season</span>
+                <h3 class="offerCardTitle">Core Wardrobe Staples</h3>
+                <p class="offerCardDesc">Clean silhouettes and breathable fabrics built to mix, match, and wear on repeat.</p>
+                <a class="offerLink" href="/catalog.html">Browse Collection &rarr;</a>
+            </div>
+
+            <div class="offerCard">
+                <span class="offerTag">Limited Time</span>
+                <h3 class="offerCardTitle">Free Shipping Over $100</h3>
+                <p class="offerCardDesc">Automatically applied at checkout—no promo code needed on qualifying orders.</p>
+                <a class="offerLink" href="/catalog.html">Shop Essentials &rarr;</a>
+            </div>
+
+            <div class="offerCard">
+                <span class="offerTag">Member Perks</span>
+                <h3 class="offerCardTitle">Create an Account</h3>
+                <p class="offerCardDesc">Save your shipping details, track past orders, and check out faster whenever new drops arrive.</p>
+                <a class="offerLink" href="/registration.html">Sign Up / Log In &rarr;</a>
+            </div>
+        </div>
     </div>
 
 </body>

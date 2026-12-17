@@ -44,7 +44,7 @@
     transform: scale(1.1);
 }
 
-#shopFeatures{
+/* #shopFeatures{
     display: flex;
     justify-content: space-between;
     border-top-style: solid;
@@ -57,4 +57,175 @@
     flex-direction: column;
     font-size: x-large;
 
+} */
+
+#shopFeatures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 28px;
+    border-top: 2px solid #e6d5c3;
+    border-bottom: 1px solid #eee4d9;
+    background-color: #fdf9f4;
+    padding: 56px 60px;
+    box-sizing: border-box;
+}
+
+.featureBox {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: #ffffff;
+    border: 1px solid #efe3d6;
+    border-radius: 14px;
+    padding: 32px 24px;
+    box-shadow: 0 4px 14px rgba(59, 40, 32, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.featureBox:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(59, 40, 32, 0.09);
+}
+
+.featureIconWrap {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    background-color: #fff3e8;
+    border: 1px solid #f5d8be;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.featureIcon {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+}
+
+.featureTitle {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 1.45rem;
+    font-weight: bold;
+    color: #2f211b;
+    margin: 0 0 10px 0;
+}
+
+.featureDesc {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: #6b5b52;
+    margin: 0;
+    max-width: 280px;
+}
+
+#newOffers {
+    background-color: #ffffff;
+    padding: 64px 60px 80px;
+    box-sizing: border-box;
+}
+
+.offersHeader {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 40px;
+}
+
+.offersEyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: bold;
+    color: #c87b4b;
+    margin: 0 0 8px 0;
+}
+
+.offersHeading {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 2.1rem;
+    color: #2f211b;
+    margin: 0 0 10px 0;
+}
+
+.offersSubtext {
+    font-size: 1rem;
+    color: #6b5b52;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.offersGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.offerCard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: #fdf9f4;
+    border: 1px solid #ecdccf;
+    border-radius: 14px;
+    padding: 28px 26px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.offerCard:hover {
+    transform: translateY(-3px);
+    border-color: #e6a972;
+}
+
+.offerTag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #8c4d23;
+    background-color: rgb(255, 211, 169);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.offerCardTitle {
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    font-size: 1.35rem;
+    color: #2f211b;
+    margin: 0 0 10px 0;
+}
+
+.offerCardDesc {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: #6b5b52;
+    margin: 0 0 20px 0;
+    flex-grow: 1;
+}
+
+.offerLink {
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: #a85b28;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+}
+
+.offerLink:hover {
+    border-bottom-color: #a85b28;
+}
+
+@media (max-width: 768px) {
+    #shopFeatures,
+    #newOffers {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
 }

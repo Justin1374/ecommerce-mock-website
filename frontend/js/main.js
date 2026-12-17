@@ -8,8 +8,8 @@ header.innerHTML = `
     
 <div class="headerSection" id="navSection">
     <button class="navBtn" onclick="window.location.href='/catalog.html'">Shop</button>
-    <button class="navBtn">About</button>
-    <button class="navBtn">Contact</button>
+    <button class="navBtn" onclick="window.location.href='/index.html'">Home</button>
+    
 </div>
 
 <div class="headerSection" id="userSection">
