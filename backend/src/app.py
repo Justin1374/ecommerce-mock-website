@@ -28,7 +28,7 @@ def create_app() -> Flask:
     @app.before_request
     def handle_preflight():
         if request.method == "OPTIONS":
-            return _apply_cors_headers(make_response("", 204))
+            return _apply_cors_headers(make_response("", 200))
 
     @app.after_request
     def add_cors_headers(response):

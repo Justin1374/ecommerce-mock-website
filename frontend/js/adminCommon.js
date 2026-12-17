@@ -114,6 +114,14 @@ function formatDate(isoString) {
     });
 }
 
+window.ADMIN_API_BASE = ADMIN_API_BASE;
+window.AUTH_API_BASE = AUTH_API_BASE;
+window.adminFetch = adminFetch;
+window.formatMoney = formatMoney;
+window.formatDate = formatDate;
+window.requireAdminSession = requireAdminSession;
+window.verifyAdminWithServer = verifyAdminWithServer;
+
 document.addEventListener("DOMContentLoaded", () => {
     wireAdminLogout();
     verifyAdminWithServer();
