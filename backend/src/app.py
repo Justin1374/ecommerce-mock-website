@@ -1,5 +1,6 @@
 import os
 from flask import Flask, jsonify, request, make_response, send_from_directory
+from flask_cors import CORS
 from config import Config
 from controllers.catalog_controller import catalog_bp
 from controllers.auth_controller import auth_bp
@@ -8,12 +9,25 @@ from controllers.order_controller import order_bp
 from controllers.admin_controller import admin_bp
 
 
+
+
 def create_app() -> Flask:
     app = Flask(__name__)
     app.config.from_object(Config)
     app.register_blueprint(cart_bp)
     app.register_blueprint(order_bp)
     app.register_blueprint(admin_bp)
+
+    CORS(
+    app,
+    origins=[
+        "http://127.0.0.1:5500",
+        "http://localhost:5500",
+        "https://eecs4413-project.netlify.app",
+    ],
+    allow_headers=["Content-Type", "Authorization", "X-Guest-Session-Id"],
+    methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    )
 
     uploads_root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "uploads")
 

@@ -1,6 +1,18 @@
 import os
 from workers import WorkerEntrypoint, wsgi
 
+# Pre-import all third-party dependencies at top level so Cloudflare captures
+# them in the deploy-time memory snapshot instead of during a request.
+import dotenv
+import flask
+import flask_cors
+import httpx
+import jwt
+import requests
+import urllib3
+import werkzeug
+import werkzeug.security
+
 _flask_app = None
 
 ENV_KEYS = (
@@ -27,8 +39,8 @@ def _sync_env(cf_env):
 class Default(WorkerEntrypoint):
     async def fetch(self, request):
         global _flask_app
-        _sync_env(self.env)
         if _flask_app is None:
+            _sync_env(self.env)
             from app import app as flask_app
             _flask_app = flask_app
         return await wsgi.fetch(_flask_app, request, self.env)
