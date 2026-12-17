@@ -1,5 +1,7 @@
-const ADMIN_API_BASE = "http://127.0.0.1:5000/api/admin";
-const AUTH_API_BASE = "http://127.0.0.1:5000/api/auth";
+import { API_BASE_URL } from "../config/api";
+
+const ADMIN_API_BASE = `${API_BASE_URL}/api/admin`;
+const AUTH_API_BASE = `${API_BASE_URL}/api/auth`;
 
 // Hide page content until server-side admin verification succeeds
 document.documentElement.style.visibility = "hidden";

@@ -1,6 +1,7 @@
+import { API_BASE_URL } from "../config/api";
 
-const API_BASE = "http://127.0.0.1:5000/api";
-const CART_API = "http://127.0.0.1:5000/api/cart";
+const API_BASE = `${API_BASE_URL}/api`;
+const CART_API = `${API_BASE_URL}/api/cart`;
 
 const results = document.getElementById("results");
 const searchContainer = document.getElementById("searchContainer");

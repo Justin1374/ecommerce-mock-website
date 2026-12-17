@@ -1,6 +1,47 @@
 import httpx
 from config import Config
 
+try:
+    from pyodide.ffi import run_sync
+    from pyodide.http import pyfetch
+    IN_CLOUDFLARE_WORKER = True
+except ImportError:
+    IN_CLOUDFLARE_WORKER = False
+
+
+class WorkersFetchTransport(httpx.BaseTransport):
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        headers = {
+            k: v
+            for k, v in request.headers.items()
+            if k.lower() not in ("host", "content-length", "connection")
+        }
+        kwargs = {
+            "method": request.method,
+            "headers": headers,
+        }
+        body = request.read()
+        if body and request.method.upper() not in ("GET", "HEAD"):
+            kwargs["body"] = body
+
+        async def _send():
+            resp = await pyfetch(str(request.url), **kwargs)
+            content = await resp.bytes()
+            resp_headers = {
+                k: v
+                for k, v in resp.headers.items()
+                if k.lower() not in ("content-encoding", "content-length", "transfer-encoding")
+            }
+            return resp.status, resp_headers, content
+
+        status, resp_headers, content = run_sync(_send())
+        return httpx.Response(
+            status_code=status,
+            headers=resp_headers,
+            content=content,
+            request=request,
+        )
+
 
 class SupabaseRestClient:
     """
@@ -27,6 +68,7 @@ class SupabaseRestClient:
                 base_url=cls._instance.base_url,
                 headers=headers,
                 timeout=15.0,
+                transport=WorkersFetchTransport() if IN_CLOUDFLARE_WORKER else None,
             )
         return cls._instance
 

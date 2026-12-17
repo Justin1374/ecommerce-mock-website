@@ -1,5 +1,7 @@
-const AUTH_API = "http://127.0.0.1:5000/api/auth";
-const CART_API = "http://127.0.0.1:5000/api/cart";
+import { API_BASE_URL } from "../config/api";
+
+const AUTH_API = `${API_BASE_URL}/api/auth`;
+const CART_API = `${API_BASE_URL}/api/cart`;
 
 function saveSession(data) {
   localStorage.setItem("authToken", data.token);

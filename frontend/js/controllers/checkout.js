@@ -1,6 +1,8 @@
-const AUTH_API = "http://127.0.0.1:5000/api/auth";
-const CART_API = "http://127.0.0.1:5000/api/cart";
-const ORDERS_API = "http://127.0.0.1:5000/api/orders";
+import { API_BASE_URL } from "../config/api";
+
+const AUTH_API = `${API_BASE_URL}/api/auth`;
+const CART_API = `${API_BASE_URL}/api/cart`;
+const ORDERS_API = `${API_BASE_URL}/api/orders`;
 
 const TAX_RATE = 0.13;
 const FREE_SHIPPING_THRESHOLD = 100.0;

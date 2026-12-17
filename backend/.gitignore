@@ -16,6 +16,7 @@ instance/
 # Cloudflare / Node
 .wrangler/
 node_modules/
+python_modules/
 
 # OS & Editor
 .DS_Store

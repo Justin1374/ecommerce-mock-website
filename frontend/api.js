@@ -1,0 +1,1 @@
+export const API_BASE_URL = "https://estore-backend.softwaresuppmail.workers.dev";
